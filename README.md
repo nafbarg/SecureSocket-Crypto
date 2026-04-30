@@ -1,4 +1,4 @@
-# SecureSocket-Crypto-Python
+# SecureSocket-Crypto
 
 ### **Project Overview**
 This project implements a fully functional, end-to-end encrypted socket-based communication system in Python. It features a multi-layered security protocol built from scratch, ensuring data confidentiality, integrity, and authenticity. The system is designed to handle secure communication over untrusted channels using modern cryptographic principles.
