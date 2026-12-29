@@ -37,7 +37,7 @@ class Server:
 
     def bind_and_listen(self, IP : str, port : int):
         self._socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self._socket.bind(IP, port)
+        self._socket.bind((IP, port))
         self._socket.listen() 
 
     def accept(self):
@@ -62,7 +62,7 @@ class Server:
             except OSError:
                 break
             except KeyboardInterrupt:
-                self.teardown
+                self.teardown()
                 
     def _on_worker_done(self, addr: tuple):
         with self._lock:
@@ -83,6 +83,7 @@ class Server:
 class ServerWorker:
     def __init__(self, socket: socket.socket) -> None:
         self._socket = socket
+        self._stop_event = threading.Event()
 
     def run(self):
 
@@ -119,7 +120,7 @@ class ServerWorker:
                         break
                     print("Something went wrong with the length field")
 
-            except socket.timeout():
+            except socket.timeout:
                 continue
             except Exception as e:
                 print(f"[Thread] Error: {e}")
@@ -164,6 +165,8 @@ class ServerWorker:
         self.teardown()        
 
     def teardown(self):
+        # Signal the run loop to stop before closing the socket
+        self._stop_event.set()
         try:
             self._socket.shutdown(socket.SHUT_RDWR)
         except OSError:

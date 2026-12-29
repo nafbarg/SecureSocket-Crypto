@@ -22,7 +22,7 @@ class Client():
         self._socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
     def connect(self, ip: str, port: int) -> None:
-        self._socket.connect(ip, port)
+        self._socket.connect((ip, port))
 
     def run(self):
             
@@ -102,7 +102,7 @@ class Client():
 
     def teardown(self):
         try:
-            self.sock.shutdown(socket.SHUT_RDWR)
+            self._socket.shutdown(socket.SHUT_RDWR)
         except OSError:
             pass
-        self.sock.close()               
+        self._socket.close()               
